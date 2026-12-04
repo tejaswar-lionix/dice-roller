@@ -125,3 +125,21 @@ def expected_value(expression):
     """Return the statistical mean total for a dice expression."""
     count, sides, modifier = parse(expression)
     return round(count * (sides + 1) / 2 + modifier, 2)
+
+
+def ability_check(modifier=0, dc=10, rng=None):
+    """Roll one d20 plus a modifier against a difficulty class."""
+    if not isinstance(modifier, int):
+        raise ValueError("modifier must be an int")
+    if not isinstance(dc, int):
+        raise ValueError("dc must be an int")
+    rng = rng or random.Random()
+    roll = rng.randint(1, 20)
+    total = roll + modifier
+    return {
+        "roll": roll,
+        "modifier": modifier,
+        "total": total,
+        "dc": dc,
+        "success": total >= dc,
+    }
