@@ -21,6 +21,7 @@ python3 -c "from dice import min_max; print(min_max('2d20+3'))"
 - Batch statistics with roll_many(expression, times, rng)
 - Sum several expressions at once with sum_rolls(expressions, rng)
 - Minimum and maximum totals with min_max(expression)
+- D20 ability checks with ability_check(modifier, dc, rng)
 
 ## Tests
 

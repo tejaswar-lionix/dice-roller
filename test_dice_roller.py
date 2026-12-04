@@ -163,5 +163,45 @@ class ExpectedValueTests(unittest.TestCase):
             expected_value("nope")
 
 
+class AbilityCheckTests(unittest.TestCase):
+    def test_success(self):
+        from dice import ability_check
+
+        result = ability_check(3, 15, FixedRng([15]))
+        self.assertEqual(
+            result,
+            {
+                "roll": 15,
+                "modifier": 3,
+                "total": 18,
+                "dc": 15,
+                "success": True,
+            },
+        )
+
+    def test_failure(self):
+        from dice import ability_check
+
+        result = ability_check(0, 10, FixedRng([5]))
+        self.assertEqual(result["roll"], 5)
+        self.assertEqual(result["total"], 5)
+        self.assertFalse(result["success"])
+
+    def test_negative_modifier(self):
+        from dice import ability_check
+
+        result = ability_check(-2, 9, FixedRng([10]))
+        self.assertEqual(result["total"], 8)
+        self.assertFalse(result["success"])
+
+    def test_rejects_non_int_modifier_and_dc(self):
+        from dice import ability_check
+
+        with self.assertRaises(ValueError):
+            ability_check("2", 10, FixedRng([10]))
+        with self.assertRaises(ValueError):
+            ability_check(0, 10.5, FixedRng([10]))
+
+
 if __name__ == "__main__":
     unittest.main()
